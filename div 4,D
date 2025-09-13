@@ -1,0 +1,55 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+void solve(){
+	string a;
+	string b;
+	cin>>a;
+	cin>>b;
+	int p=a.size();
+	int q=b.size();
+	if(p>q||a[0]!=b[0]||2*p<q){
+		cout<<"NO\n";
+		return;
+	}
+	vector<int>aa,bb;
+	int uu=1;
+	for(int i=1;i<p;i++){
+		if(a[i]!=a[i-1]){
+			aa.push_back(uu);
+		}
+		else uu++;
+	}
+	aa.push_back(uu);
+	uu=1;
+	for(int i=1;i<q;i++){
+		if(b[i]!=b[i-1]){
+			bb.push_back(uu);
+		}
+		else uu++;
+	}
+	bb.push_back(uu);
+	if(aa.size()!=bb.size()){
+		cout<<"NO\n";
+		return;
+	}
+	int k=aa.size();
+	for(int i=0;i<k;i++){
+		if(aa[i] > bb[i] || aa[i] * 2 < bb[i]){
+			cout<<"NO\n";
+			return;
+		}
+	}
+	cout<<"YES\n";
+}
+
+signed main(){
+	ios_base::sync_with_stdio(0);
+	cin.tie(0);
+	int n;
+	cin>>n;
+	for(int i=1;i<=n;i++){
+		solve();
+	}
+	return 0;
+}
